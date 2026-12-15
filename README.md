@@ -1,0 +1,134 @@
+1 -Pour CREATE DATABASE delivery_service:
+=>  CREATE DATABASE delivery_service;
+
+2 -camande pour vue les base donnes :
+   =>  show base donnes
+
+3  -pour choise le base donne biblotique :
+
+   =>   use delivery_service;
+
+4 -on va create table couriers:
+   =>  <--  create table couriers(
+    -> id int Auto_increment primary key,
+    -> name varchar(100) not null unique ,
+    -> phone varchar(29) not null,
+    -> vehicle_type ENUM('motorcycle', 'car') NOT NULL,
+    ->     description TEXT);  -->
+ 5 - on va create table deliveries:
+   =>  <--CREATE TABLE deliveries (
+    ->     id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     order_reference VARCHAR(50) NOT NULL,
+    ->     description VARCHAR(100) NOT NULL,
+    ->     amount DECIMAL(10,2) NOT NULL CHECK (amount > 0),
+    ->     status ENUM('pending', 'delivered') NOT NULL,
+    ->     delivery_date DATE NOT NULL,
+    ->     courier_id INT NOT NULL,
+    -> 
+    ->     FOREIGN KEY (courier_id) REFERENCES couriers(id)
+   )-->
+     
+  6 -  Consultez le tableau que j'ai créé.
+  => show tables
+     
+
+  7 - Ajout  les 6 livreurs avec leurs coordonnées
+  
+  => INSERT INTO couriers (name, phone, vehicle_type, description)
+    -> VALUES
+    -> ('Youssef Amrani', '0612345001', 'motorcycle', 'Delivery in Safi'),
+    -> ('Ahmed Karim', '0612345002', 'car', 'Experienced courier'),
+    -> ('Hamza Naji', '0612345003', 'motorcycle', NULL),
+    -> ('Omar Fathi', '0612345004', 'car', 'Available full time'),
+    -> ('Anas Berrada', '0612345005', 'motorcycle', NULL),
+    -> ('Mehdi Saidi', '0612345006', 'car', 'Weekend delivery');
+
+  8 - Ajout  20 comandes avec leurs coordonnees
+
+  => INSERT INTO deliveries (
+    ->     order_reference,
+    ->     description,
+    ->     amount,
+    ->     status,
+    ->     delivery_date,
+    ->     courier_id
+    -> )
+    -> VALUES
+    -> ('DAF001', 'Pizza delivery', 85.00, 'delivered', '2026-07-05', 1),
+    -> ('DAF002', 'Clothes delivery', 250.00, 'pending', '2026-07-08', 2),
+    -> ('DAF003', 'Medicine delivery', 120.00, 'delivered', '2026-07-12', 3),
+    -> ('DAF004', 'Electronics delivery', 850.00, 'delivered', '2026-07-18', 4),
+    -> ('DAF005', 'Grocery delivery', 175.00, 'pending', '2026-07-23', 5),
+    -> 
+    -> ('DAF006', 'Laptop delivery', 3200.00, 'delivered', '2026-08-02', 1),
+    -> ('DAF007', 'Book delivery', 65.00, 'pending', '2026-08-06', 2),
+    -> ('DAF008', 'Restaurant order', 95.00, 'delivered', '2026-08-10', 3),
+    -> ('DAF009', 'Furniture delivery', 1250.00, 'pending', '2026-08-15', 4),
+    -> ('DAF010', 'Phone delivery', 1800.00, 'delivered', '2026-08-21', 5),
+    -> 
+    -> ('DAF011', 'Pizza and drinks', 140.00, 'pending', '2026-09-03', 1),
+    -> ('DAF012', 'Computer accessories', 560.00, 'delivered', '2026-09-07', 2),
+    -> ('DAF013', 'Medical products', 220.00, 'delivered', '2026-09-11', 3),
+    -> ('DAF014', 'Television delivery', 2400.00, 'pending', '2026-09-16', 4),
+    -> ('DAF015', 'Supermarket order', 310.00, 'delivered', '2026-09-25', 5),
+    -> 
+    -> ('DAF016', 'Smartphone delivery', 2100.00, 'delivered', '2026-10-02', 1),
+    -> ('DAF017', 'Clothing order', 450.00, 'pending', '2026-10-06', 2),
+    -> ('DAF018', 'Restaurant meal', 75.00, 'delivered', '2026-10-12', 3),
+    -> ('DAF019', 'Office equipment', 950.00, 'delivered', '2026-10-19', 4),
+    -> ('DAF020', 'Grocery products', 190.00, 'pending', '2026-10-26', 5),
+    -> 
+    -> ('DAF021', 'Gaming console', 2800.00, 'delivered', '2026-11-04', 1),
+    -> ('DAF022', 'Books and stationery', 130.00, 'pending', '2026-11-08', 2),
+    -> ('DAF023', 'Medicine and vitamins', 160.00, 'delivered', '2026-11-12', 3),
+    -> ('DAF024', 'Washing machine', 3500.00, 'pending', '2026-11-17', 4),
+    -> ('DAF025', 'Food delivery', 110.00, 'delivered', '2026-11-22', 5),
+    -> 
+    -> ('DAF026', 'Camera delivery', 1750.00, 'delivered', '2026-11-25', 1),
+    -> ('DAF027', 'Shoes delivery', 390.00, 'pending', '2026-11-27', 2),
+    -> ('DAF028', 'Restaurant order', 90.00, 'delivered', '2026-11-28', 3),
+    -> ('DAF029', 'Air conditioner', 4200.00, 'pending', '2026-11-29', 4),
+    -> ('DAF030', 'bread msaman', 70.00, 'delivered', '2026-11-30', 5);
+
+
+  8 - show les modification 
+    
+    => select * from deliveries;
+    => select * from couriers;
+
+  9 - update table couriers 
+  
+  => update couriers set name='aslam taheri' where name='Hamza Naji';
+   <where est conditions >
+ 
+ 10 - affichage  le update 
+
+=>  selesct * from couriers 
+ 
+ 11 - update date de un comande 
+  => update deliveries
+    -> set delivery_date="2026-12-15"
+    -> where order_reference ="daf017";
+
+12 - affichage update de comande
+ => select * from deliveries;
+
+
+13 - delete une comande 
+ 
+ => delete update deliveries where amount = 70.00;
+
+
+    -> where amount = 70.00;
+14 - ajoute comande annuler 
+=> INSERT INTO deliveries
+    -> (order_reference, description, amount, status, delivery_date, courier_id)
+    -> VALUES
+    -> ('DAF030', 'bread msaman', 70.00, 'pending', '2026-12-15', 5);
+
+    
+15 - pour affichage 
+
+=> select * from deliveries ;
+
+
