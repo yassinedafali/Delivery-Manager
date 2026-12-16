@@ -130,5 +130,75 @@
 15 - pour affichage 
 
 => select * from deliveries ;
+::
+
+16- Afficher les livraisons en attente
+=> select * from deliveries 
+    -> where status="pending";
+
+17- Afficher les livraisons effectuées
+=> select * from deliveries 
+    -> where status!="pending";
+
+18-Livraisons dont le montant dépasse 500
+DH
+=>select *  from deliveries where amount>500;
+
+19-Livraisons effectuées entre deux dates
+=> SELECT *
+    -> FROM deliveries
+    -> WHERE delivery_date BETWEEN '2026-07-18' AND '2026-12-16';
+20 - Livraisons d'un livreur précis
+  => select * from delivreries
+  where courier_id=1;
+  21-Description contenant un mot précis
+
+ => SELECT *
+FROM deliveries
+WHERE description LIKE '%pizza%';
+
+22-Livraisons triées par date ou par montant
+=>select * from deliveries order by  delivery_date  asc;
+=>select * from deliveries order by  delivery_date  desc;
+23- Les 5 livraisons aux montants les plus
+élevés
+=>select * from deliveries order by amount desc 
+    -> limit 5;
+24-Les 10 dernières livraisons enregistrées
+
+=> SELECT *
+    -> FROM deliveries
+    -> ORDER BY id DESC
+    -> LIMIT 10;
+jour 
+25- Montant total des livraisons
+select sum(amount) as total from deliveries;
+26-Montant total des livraisons effectuées
+select sum(amount) as total_delivered from deliveries
+where status ="delivered";
+27-Montant total des livraisons en attente
+select sum (pending)from deliveries
+where status ="pending";
+28-Nombre total de livraisons
+=> select count(*) as count from deliveries;
+30-nomber avg deliveries
+=>select avg(id) as count from deliveries;
+31-La livraison au montant le plus élevé
+=>select max(amount) from deliveries;
+32- La livraison au montant le moins élevé
+=>select min(amount) from deliveries;
+33-Montant total des livraisons effectuées
+pendant un mois précis
+=> select sum(amount) from deliveries WHERE delivery_date BETWEEN '2026-07-01' AND '2026-08-01';
+34-Nombre de livraisons effectuées pendant
+un mois précis
+=> select count(*) from deliveries WHERE delivery_date BETWEEN '2026-07-01' AND '2026-08-01';
+
+
+
+
+
+
+
 
 
