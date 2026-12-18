@@ -269,3 +269,81 @@ WHERE YEAR(delivery_date) = 2026;
 
 
 
+# Delivery Service
+
+## Présentation du projet
+
+Delivery Service est une application de gestion des livraisons développée dans le cadre de la formation YouCode.
+
+L'objectif est de gérer les commandes, les livreurs et les opérations de livraison à l'aide d'une base de données MySQL.
+
+## Technologies utilisées
+
+- HTML5
+- CSS3
+- PHP
+- MySQL
+- PDO
+
+## Fonctionnalités
+
+- Gestion des livreurs.
+- Enregistrement des livraisons.
+- Association d'une livraison à un livreur.
+- Gestion du statut des livraisons.
+- Recherche et filtrage des livraisons.
+- Calcul de statistiques avec SQL.
+- Connexion à la base de données avec PDO.
+- Insertion des livraisons avec des requêtes préparées.
+
+## Structure du projet
+
+```text
+Delivery-Manager/
+│
+├── index.php
+├── ajouter.php
+├── connexion.php
+├── database.sql
+├── data.sql
+├── queries.sql
+└── README.md
+```
+
+## Installation
+
+1. Cloner le projet :
+
+```bash
+git clone URL_DU_REPOSITORY
+```
+
+2. Créer la base de données `delivery_service`.
+
+3. Exécuter les fichiers SQL :
+   - `database.sql`
+   - `data.sql`
+
+4. Configurer les informations de connexion dans `connexion.php`.
+
+5. Lancer le serveur PHP :
+
+```bash
+php -S localhost:8000
+```
+
+6. Ouvrir dans le navigateur :
+
+```text
+http://localhost:8000
+```
+
+## Sécurité
+
+Les requêtes préparées PDO sont utilisées pour sécuriser les opérations d'insertion et limiter les risques d'injection SQL.
+
+## Auteur
+
+Réalisé par **Yassine Dafali**.
+
+Formation : YouCode – UM6P / OCP

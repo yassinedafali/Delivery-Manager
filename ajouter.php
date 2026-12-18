@@ -32,8 +32,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             ":status" => $status,
             ":courier_id" => $courier_id
         ]);
-
-        echo "Commande ajoutée avec succès !";
+header("Location: index.php?success=1");
+exit;
 
     } catch (PDOException $e) {
 

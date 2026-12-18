@@ -84,7 +84,11 @@ $couriers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </head>
 
 <body>
-
+<?php if (isset($_GET["success"])): ?>
+    <p style="color: green;">
+        Commande ajoutée avec succès !
+    </p>
+<?php endif; ?>
     <div class="container">
 
         <h2>Ajouter une livraison</h2>
