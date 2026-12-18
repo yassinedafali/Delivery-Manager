@@ -344,6 +344,5 @@ Les requêtes préparées PDO sont utilisées pour sécuriser les opérations d'
 
 ## Auteur
 
-Réalisé par **Yassine Dafali**.
+Réalisé par YASSINE DAFALI
 
-Formation : YouCode – UM6P / OCP
