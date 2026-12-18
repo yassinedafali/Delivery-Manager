@@ -195,6 +195,73 @@ un mois précis
 => select count(*) from deliveries WHERE delivery_date BETWEEN '2026-07-01' AND '2026-08-01';
 
 
+/bonnes 
+35-Chaque livraison avec le nom du livreur
+=>   SELECT * FROM deliveries INNER JOIN couriers ON deliveries.courier_id = couriers.id;
+36-Tous les livreurs avec leur nombre de livraisons, y compris ceux à zéro
+=> SELECT couriers.name, COUNT(deliveries.id) AS nombre_livraisons
+FROM couriers
+LEFT JOIN deliveries
+ON couriers.id = deliveries.courier_id
+GROUP BY couriers.id, couriers.name;
+37- Afficher les livreurs qui n'ont aucune livraison
+SELECT couriers.*
+FROM couriers
+LEFT JOIN deliveries
+ON couriers.id = deliveries.courier_id
+WHERE deliveries.id IS NULL;
+38 - Montant total des livraisons pour chaque livreur
+SELECT couriers.name, SUM(deliveries.amount) AS total
+FROM couriers
+INNER JOIN deliveries
+ON couriers.id = deliveries.courier_id
+GROUP BY couriers.id, couriers.name;
+39 - Nombre de livraisons effectuées par chaque livreur
+SELECT couriers.name, COUNT(deliveries.id) AS nombre_livraisons
+FROM couriers
+INNER JOIN deliveries
+ON couriers.id = deliveries.courier_id
+WHERE deliveries.status = 'delivered'
+GROUP BY couriers.id, couriers.name;
+40 - Livreurs dont le montant total des livraisons dépasse 5000 DH
+SELECT couriers.name, SUM(deliveries.amount) AS total
+FROM couriers
+INNER JOIN deliveries
+ON couriers.id = deliveries.courier_id
+GROUP BY couriers.id, couriers.name
+HAVING SUM(deliveries.amount) > 5000;
+41 - Le mois qui possède le montant total des livraisons le plus élevé
+SELECT
+    YEAR(delivery_date) AS annee,
+    MONTH(delivery_date) AS mois,
+    SUM(amount) AS total
+FROM deliveries
+GROUP BY YEAR(delivery_date), MONTH(delivery_date)
+ORDER BY total DESC
+LIMIT 1;
+42 - Afficher les livraisons dont le montant est supérieur à la moyenne
+SELECT *
+FROM deliveries
+WHERE amount > (
+    SELECT AVG(amount)
+    FROM deliveries
+);
+43 - Comparer le montant total des livraisons de deux mois
+SELECT
+    SUM(CASE
+        WHEN MONTH(delivery_date) = 7 THEN amount
+        ELSE 0
+    END) AS total_juillet,
+
+    SUM(CASE
+        WHEN MONTH(delivery_date) = 8 THEN amount
+        ELSE 0
+    END) AS total_aout
+
+FROM deliveries
+WHERE YEAR(delivery_date) = 2026;
+
+
 
 
 
