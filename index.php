@@ -95,6 +95,9 @@ $couriers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         <form action="ajouter.php" method="POST">
 
+
+        
+
             <label for="reference">Référence :</label>
             <input type="text" id="reference" name="reference"
                    placeholder="Ex: DAF031" required>
